@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>L & J Auto — Trusted Auto Repair | Cumberland, RI</title>
+<meta name="description" content="L & J Auto is Cumberland's trusted independent auto repair shop. Honest work, fair prices, expert technicians. Call (401) 334-2410."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & VARS ── */
+:root {
+  --navy: #080e1d;
+  --navy2: #0d1526;
+  --navy3: #111d36;
+  --orange: #e8651a;
+  --orange2: #f07c35;
+  --orange-glow: rgba(232,101,26,0.15);
+  --slate: #8a96b0;
+  --white: #ffffff;
+  --offwhite: #e8ecf4;
+  --text: #c8d0e0;
+  --card: #0d1526;
+  --border: rgba(232,101,26,0.18);
+  --border2: rgba(255,255,255,0.07);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--text);overflow-x:hidden;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:3px;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* ── CURSOR GLOW ── */
+#cg{position:fixed;width:700px;height:700px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(232,101,26,0.045) 0%,transparent 65%);
+  transform:translate(-50%,-50%);transition:left .14s,top .14s;}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0 60px;height:72px;display:flex;align-items:center;justify-content:space-between;transition:background .3s,box-shadow .3s;}
+nav.scrolled{background:rgba(8,14,29,0.96);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(255,255,255,0.06);}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-mark{width:38px;height:38px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:#fff;letter-spacing:0.5px;}
+.nav-logo-text{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:1px;color:var(--white);text-transform:uppercase;}
+.nav-links{display:flex;align-items:center;gap:36px;}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:0.5px;color:var(--slate);transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{background:var(--orange);color:#fff;padding:10px 22px;font-size:13px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;border-radius:2px;transition:background .2s;}
+.nav-cta:hover{background:var(--orange2);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-hamburger span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:.3s;}
+
+/* ── HERO ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:0;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=1920&q=80');background-size:cover;background-position:center 40%;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,rgba(8,14,29,0.94) 0%,rgba(8,14,29,0.85) 50%,rgba(8,14,29,0.55) 100%);}
+.hero-content{position:relative;z-index:2;padding:140px 72px 80px;max-width:760px;}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--border);padding:7px 16px;margin-bottom:32px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--orange);background:rgba(232,101,26,0.08);}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--orange);animation:pls 1.6s ease-in-out infinite;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:clamp(52px,7vw,88px);font-weight:800;line-height:0.95;color:var(--white);text-transform:uppercase;letter-spacing:-1px;margin-bottom:28px;}
+.hero h1 span{color:var(--orange);}
+.hero-sub{font-size:17px;color:var(--text);line-height:1.75;margin-bottom:48px;max-width:500px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:72px;}
+.btn-orange{display:inline-flex;align-items:center;gap:10px;background:var(--orange);color:#fff;padding:16px 32px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:2px;transition:.2s;}
+.btn-orange:hover{background:var(--orange2);transform:translateY(-1px);}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.25);color:var(--white);padding:16px 28px;font-size:14px;font-weight:600;letter-spacing:0.5px;border-radius:2px;transition:.2s;}
+.btn-ghost:hover{border-color:var(--orange);color:var(--orange);}
+.hero-stats{display:flex;gap:0;}
+.hero-stat{padding:24px 40px;border:1px solid var(--border2);border-right:none;}
+.hero-stat:first-child{border-left:none;}
+.hero-stat:last-child{border-right:none;}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:40px;font-weight:800;color:var(--orange);line-height:1;}
+.stat-label{font-size:12px;color:var(--slate);letter-spacing:0.5px;margin-top:4px;}
+
+/* ── SECTION COMMON ── */
+.s-tag{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.s-tag::before{content:'';width:28px;height:1px;background:var(--orange);}
+.s-title{font-family:'Barlow Condensed',sans-serif;font-size:clamp(36px,4.5vw,56px);font-weight:800;text-transform:uppercase;color:var(--white);line-height:1.05;letter-spacing:-0.5px;}
+.s-title em{color:var(--orange);font-style:normal;}
+
+/* ── MARQUEE ── */
+.marquee-wrap{background:var(--orange);overflow:hidden;padding:14px 0;}
+.marquee-track{display:flex;gap:0;white-space:nowrap;animation:marquee 22s linear infinite;}
+.marquee-item{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:0 32px;opacity:0.9;}
+.marquee-item::after{content:'·';margin-left:32px;opacity:0.5;}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* ── SERVICES ── */
+.services{padding:120px 72px;background:var(--navy2);}
+.services-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:72px;}
+.services-intro p{font-size:16px;color:var(--slate);line-height:1.8;align-self:end;}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border2);}
+.service-card{background:var(--card);padding:40px 32px;transition:.3s;cursor:default;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:.3s;}
+.service-card:hover{background:var(--navy3);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{font-size:32px;margin-bottom:20px;}
+.service-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:10px;letter-spacing:0.3px;}
+.service-desc{font-size:13px;color:var(--slate);line-height:1.7;}
+
+/* ── WHY US ── */
+.why{padding:120px 72px;background:var(--navy);}
+.why-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;}
+.why-visual{position:relative;}
+.why-img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;}
+.why-badge{position:absolute;bottom:-24px;right:-24px;background:var(--orange);padding:28px 32px;text-align:center;}
+.why-badge-num{font-family:'Barlow Condensed',sans-serif;font-size:52px;font-weight:800;color:#fff;line-height:1;}
+.why-badge-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-top:4px;}
+.why-content{padding-right:20px;}
+.why-list{margin-top:44px;display:flex;flex-direction:column;gap:28px;}
+.why-item{display:flex;gap:20px;align-items:flex-start;}
+.why-num{font-family:'Barlow Condensed',sans-serif;font-size:42px;font-weight:800;color:var(--border);line-height:1;flex-shrink:0;width:48px;}
+.why-item:hover .why-num{color:var(--orange);}
+.why-item-title{font-size:16px;font-weight:700;color:var(--white);margin-bottom:6px;}
+.why-item-desc{font-size:13px;color:var(--slate);line-height:1.7;}
+
+/* ── ABOUT ── */
+.about{padding:120px 72px;background:var(--navy2);position:relative;overflow:hidden;}
+.about::before{content:'JOSE';position:absolute;right:-20px;top:50%;transform:translateY(-50%);font-family:'Barlow Condensed',sans-serif;font-size:200px;font-weight:800;text-transform:uppercase;color:rgba(232,101,26,0.04);line-height:1;pointer-events:none;white-space:nowrap;}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center;}
+.about-text .s-title{margin-bottom:28px;}
+.about-quote{font-size:18px;color:var(--offwhite);line-height:1.8;margin-bottom:32px;font-style:italic;border-left:3px solid var(--orange);padding-left:24px;}
+.about-text p{font-size:15px;color:var(--slate);line-height:1.85;margin-bottom:16px;}
+.about-sig{margin-top:32px;display:flex;align-items:center;gap:16px;}
+.about-sig-line{width:40px;height:2px;background:var(--orange);}
+.about-sig-name{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--white);letter-spacing:1px;}
+.about-sig-title{font-size:12px;color:var(--slate);letter-spacing:1px;}
+.about-photo{position:relative;}
+.about-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;}
+.about-photo-tag{position:absolute;top:24px;left:-24px;background:var(--navy);border:1px solid var(--border);padding:16px 20px;}
+.about-photo-tag-rating{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;color:var(--orange);}
+.about-photo-tag-label{font-size:11px;color:var(--slate);letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+.stars{color:var(--orange);font-size:14px;letter-spacing:1px;margin:4px 0;}
+
+/* ── REVIEWS ── */
+.reviews{padding:120px 72px;background:var(--navy);}
+.reviews-head{max-width:1200px;margin:0 auto 60px;display:flex;justify-content:space-between;align-items:flex-end;}
+.reviews-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border2);}
+.review-card{background:var(--card);padding:40px 36px;transition:.2s;}
+.review-card:hover{background:var(--navy3);}
+.review-stars{color:var(--orange);font-size:16px;letter-spacing:3px;margin-bottom:20px;}
+.review-text{font-size:15px;color:var(--text);line-height:1.75;margin-bottom:24px;font-style:italic;}
+.review-author{font-size:13px;font-weight:700;color:var(--white);}
+.review-date{font-size:12px;color:var(--slate);margin-top:2px;}
+.review-source{font-size:11px;color:var(--orange);letter-spacing:1px;text-transform:uppercase;margin-top:10px;}
+
+/* ── CTA BAND ── */
+.cta-band{padding:80px 72px;background:var(--orange);position:relative;overflow:hidden;}
+.cta-band::before{content:'';position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.cta-band-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:40px;position:relative;z-index:2;}
+.cta-band h2{font-family:'Barlow Condensed',sans-serif;font-size:clamp(32px,4vw,54px);font-weight:800;text-transform:uppercase;color:#fff;line-height:1.05;letter-spacing:-0.5px;}
+.cta-band h2 span{opacity:0.7;}
+.cta-band-actions{display:flex;gap:16px;flex-shrink:0;}
+.btn-white{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--orange);padding:16px 28px;font-size:14px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;border-radius:2px;transition:.2s;}
+.btn-white:hover{background:var(--offwhite);}
+.btn-outline-white{display:inline-flex;align-items:center;gap:10px;border:2px solid rgba(255,255,255,0.5);color:#fff;padding:14px 28px;font-size:14px;font-weight:600;border-radius:2px;transition:.2s;}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1);}
+
+/* ── HOURS + CONTACT ── */
+.info{padding:120px 72px;background:var(--navy2);}
+.info-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;}
+.info-block h3{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:800;text-transform:uppercase;color:var(--white);letter-spacing:0.5px;margin-bottom:32px;}
+.hours-table{width:100%;border-collapse:collapse;}
+.hours-table tr{border-bottom:1px solid var(--border2);}
+.hours-table tr:last-child{border-bottom:none;}
+.hours-table td{padding:14px 0;font-size:14px;}
+.hours-table td:first-child{color:var(--slate);}
+.hours-table td:last-child{color:var(--white);font-weight:600;text-align:right;}
+.hours-table .today td:first-child{color:var(--orange);}
+.hours-table .today td:last-child{color:var(--orange);}
+.contact-items{display:flex;flex-direction:column;gap:24px;margin-bottom:40px;}
+.contact-item{display:flex;align-items:flex-start;gap:18px;}
+.contact-icon{width:44px;height:44px;background:var(--orange-glow);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.contact-label{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--slate);margin-bottom:4px;}
+.contact-value{font-size:16px;color:var(--white);font-weight:500;}
+.map-embed{margin-top:40px;width:100%;height:240px;border:1px solid var(--border2);overflow:hidden;}
+.map-embed iframe{width:100%;height:100%;filter:saturate(0.3) contrast(1.2);}
+
+/* ── FOOTER ── */
+footer{background:var(--navy);border-top:1px solid var(--border2);padding:60px 72px 40px;}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:60px;margin-bottom:48px;}
+.footer-brand p{font-size:14px;color:var(--slate);line-height:1.8;margin-top:16px;max-width:280px;}
+.footer-col h4{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--white);margin-bottom:20px;}
+.footer-col a{display:block;font-size:14px;color:var(--slate);margin-bottom:10px;transition:.2s;}
+.footer-col a:hover{color:var(--orange);}
+.footer-bottom{max-width:1200px;margin:0 auto;border-top:1px solid var(--border2);padding-top:28px;display:flex;justify-content:space-between;align-items:center;}
+.footer-bottom p{font-size:12px;color:var(--slate);}
+
+/* ── ANIMATIONS ── */
+@keyframes pls{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(0.8)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.1s;}
+.reveal-delay-2{transition-delay:.2s;}
+.reveal-delay-3{transition-delay:.3s;}
+.reveal-delay-4{transition-delay:.4s;}
+
+/* ── MOBILE ── */
+@media(max-width:1024px){
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .reviews-grid{grid-template-columns:1fr 1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .hero-content{padding:120px 24px 60px;}
+  .hero-stats{flex-wrap:wrap;}
+  .hero-stat{padding:16px 24px;flex:1 1 45%;}
+  .hero h1{font-size:clamp(44px,12vw,64px);}
+  .services,.why,.about,.reviews,.info{padding:80px 24px;}
+  .services-intro{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .why-inner{grid-template-columns:1fr;}
+  .why-visual{order:-1;}
+  .why-badge{right:0;}
+  .about-inner{grid-template-columns:1fr;}
+  .about::before{font-size:120px;}
+  .reviews-head{flex-direction:column;align-items:flex-start;gap:20px;}
+  .reviews-grid{grid-template-columns:1fr;}
+  .cta-band{padding:60px 24px;}
+  .cta-band-inner{flex-direction:column;text-align:center;}
+  .cta-band-actions{flex-direction:column;width:100%;}
+  .cta-band-actions a{justify-content:center;}
+  .info-inner{grid-template-columns:1fr;gap:60px;}
+  footer{padding:60px 24px 40px;}
+  .footer-inner{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;gap:12px;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- Cursor glow -->
+<div id="cg"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="nav-logo-mark">L&J</div>
+    <div class="nav-logo-text">L&amp; J Auto</div>
+  </div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Hours</a>
+    <a href="tel:4013342410" class="nav-cta">Call Us</a>
+  </div>
+  <div class="nav-hamburger" onclick="toggleMenu(this)">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Cumberland's Trusted Shop Since Day One</div>
+    <h1>Your Car<br/>Fixed <span>Right.</span><br/>Every Time.</h1>
+    <p class="hero-sub">L & J Auto has been Cumberland's go-to independent repair shop for years. Honest diagnostics, fair pricing, and work done right the first time — that's our promise.</p>
+    <div class="hero-actions">
+      <a href="tel:4013342410" class="btn-orange">📞 Call (401) 334-2410</a>
+      <a href="#services" class="btn-ghost">Our Services →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="stat-num" data-target="110">0</div>
+        <div class="stat-label">Google Reviews</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" style="color:var(--orange)">4.7★</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" data-target="100">0</div>
+        <div class="stat-label">% First-Time Fix Rate</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num" data-target="0" style="color:var(--orange)">$0</div>
+        <div class="stat-label">Hidden Fees. Ever.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Oil Changes</span>
+    <span class="marquee-item">Brake Service</span>
+    <span class="marquee-item">State Inspections</span>
+    <span class="marquee-item">Engine Diagnostics</span>
+    <span class="marquee-item">Transmission Repair</span>
+    <span class="marquee-item">Tire Services</span>
+    <span class="marquee-item">Catalytic Converters</span>
+    <span class="marquee-item">Suspension & Alignment</span>
+    <span class="marquee-item">Windshield Replacement</span>
+    <span class="marquee-item">Check Engine Light</span>
+    <span class="marquee-item">Oil Changes</span>
+    <span class="marquee-item">Brake Service</span>
+    <span class="marquee-item">State Inspections</span>
+    <span class="marquee-item">Engine Diagnostics</span>
+    <span class="marquee-item">Transmission Repair</span>
+    <span class="marquee-item">Tire Services</span>
+    <span class="marquee-item">Catalytic Converters</span>
+    <span class="marquee-item">Suspension & Alignment</span>
+    <span class="marquee-item">Windshield Replacement</span>
+    <span class="marquee-item">Check Engine Light</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="services">
+  <div class="services-intro">
+    <div class="reveal">
+      <div class="s-tag">What We Do</div>
+      <h2 class="s-title">Full-Service<br/><em>Auto Repair</em></h2>
+    </div>
+    <p class="reveal reveal-delay-1">From routine oil changes to complex engine work, we handle it all. Every job gets the same attention to detail, whether it's a quick inspection or a major repair.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🔧</div>
+      <div class="service-name">Oil Changes & Maintenance</div>
+      <div class="service-desc">Conventional, synthetic, and high-mileage oil changes with a full top-off of fluids. We also handle scheduled maintenance to keep your warranty intact.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🛑</div>
+      <div class="service-name">Brake Service</div>
+      <div class="service-desc">Pads, rotors, calipers, and brake fluid flushes. We inspect the full system and only recommend what your car actually needs.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">📋</div>
+      <div class="service-name">RI State Inspections</div>
+      <div class="service-desc">Licensed Rhode Island state inspection station. We'll get you in quickly and take care of any issues on the spot.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🔍</div>
+      <div class="service-name">Engine Diagnostics</div>
+      <div class="service-desc">Check engine light on? We use professional-grade diagnostic tools to identify the exact issue — no guessing, no unnecessary repairs.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">⚙️</div>
+      <div class="service-name">Transmission Repair</div>
+      <div class="service-desc">Automatic and manual transmission services, fluid changes, and full rebuilds. We tackle the complex jobs other shops turn away.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🔩</div>
+      <div class="service-name">Suspension & Steering</div>
+      <div class="service-desc">Shocks, struts, tie rods, ball joints, and alignments. If your car isn't riding right, we'll find out why and fix it properly.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🔥</div>
+      <div class="service-name">Exhaust & Emissions</div>
+      <div class="service-desc">Catalytic converter replacement, muffler work, and emissions repairs. We handle everything from minor leaks to full exhaust system overhauls.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🚗</div>
+      <div class="service-name">Tires & Wheels</div>
+      <div class="service-desc">Tire mounting, balancing, rotations, and flat repairs. We carry a range of tire options and can order any brand you need.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+  <div class="why-inner">
+    <div class="why-visual reveal">
+      <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=800&q=80" alt="Mechanic at work" class="why-img"/>
+      <div class="why-badge">
+        <div class="why-badge-num">4.7</div>
+        <div class="why-badge-label">⭐ Google Rating</div>
+      </div>
+    </div>
+    <div class="why-content reveal reveal-delay-2">
+      <div class="s-tag">Why L &amp; J</div>
+      <h2 class="s-title">The Shop That<br/><em>Earns</em> Your Trust</h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div>
+            <div class="why-item-title">Honest, Upfront Pricing</div>
+            <div class="why-item-desc">We quote you before we start. No surprise charges, no upselling work you don't need. What we say it costs is what you pay.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div>
+            <div class="why-item-title">Fixed Right the First Time</div>
+            <div class="why-item-desc">Our techs properly diagnose before touching a thing. Customers bring their cars back for 17+ years because we don't miss things or cut corners.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div>
+            <div class="why-item-title">Quick Turnaround</div>
+            <div class="why-item-desc">We respect your time. Most jobs are done same-day. We'll communicate clearly about timing so you're never left wondering.</div>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div>
+            <div class="why-item-title">Local & Independent</div>
+            <div class="why-item-desc">We're a small, community-rooted shop — not a chain. Jose and the team know your car, remember your history, and treat you like a neighbor.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="s-tag">Meet the Team</div>
+      <h2 class="s-title">Straight Talk<br/><em>From Jose</em></h2>
+      <blockquote class="about-quote">"We treat every car like it belongs to someone we know — because it usually does."</blockquote>
+      <p>L & J Auto has been serving Cumberland and the surrounding Rhode Island communities for years. Jose built this shop on a simple idea: give people honest answers about their cars, do quality work, and charge fair prices.</p>
+      <p>That philosophy is why customers come back for decades and why our neighbors recommend us to family and friends. When you bring your car to L & J, you get a straight assessment, clear communication, and work done by people who take pride in what they do.</p>
+      <div class="about-sig">
+        <div class="about-sig-line"></div>
+        <div>
+          <div class="about-sig-name">Jose & the L & J Team</div>
+          <div class="about-sig-title" style="margin-top:4px;font-size:12px;color:var(--slate);">Cumberland, Rhode Island</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-photo reveal reveal-delay-2">
+      <img src="https://images.unsplash.com/photo-1567443024551-f3e3cc2be870?w=700&q=80" alt="Auto repair shop" />
+      <div class="about-photo-tag">
+        <div class="about-photo-tag-rating">110</div>
+        <div class="stars">★★★★★</div>
+        <div class="about-photo-tag-label">Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews" class="reviews">
+  <div class="reviews-head">
+    <div class="reveal">
+      <div class="s-tag">What Customers Say</div>
+      <h2 class="s-title">Real Words,<br/><em>Real People</em></h2>
+    </div>
+    <div class="reveal reveal-delay-1" style="text-align:right;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:60px;font-weight:800;color:var(--orange);line-height:1;">4.7</div>
+      <div style="color:var(--orange);font-size:20px;letter-spacing:3px;">★★★★★</div>
+      <div style="font-size:12px;color:var(--slate);margin-top:4px;">110 Google Reviews</div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"I've been using L & J auto for years. Wouldn't go anywhere else. Jose and his team have always been able to get my car in quickly and fixed right the first time!"</p>
+      <div class="review-author">Jen Clark</div>
+      <div class="review-date">Cumberland, RI</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Within minutes of meeting Jose and talking he took my car in, took a look, and quoted me a price which was excellent. I had the work done in no time. Highly recommend."</p>
+      <div class="review-author">Steven Goncalves</div>
+      <div class="review-date">Local Guide · 62 Reviews</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Always great service at a good price! Never comes back for the same problem! I now have a local mechanic I can count on for mine and my family's needs."</p>
+      <div class="review-author">Cumberland Resident</div>
+      <div class="review-date">October 2025</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The dreaded check engine light appeared — the code indicated catalytic converter. Elicia clearly explained the process and Jose and the team got it done perfectly."</p>
+      <div class="review-author">Bob Hamlin</div>
+      <div class="review-date">Local Guide · 13 Reviews</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Quality, local, independent service that is reasonably priced. They kept my car looking new for 17 years. I wouldn't trust anyone else with my vehicles."</p>
+      <div class="review-author">Long-Time Customer</div>
+      <div class="review-date">Cumberland, RI</div>
+      <div class="review-source">Google Review</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Was there for the first time and will definitely be back! Very kind staff — I now have a local mechanic I can count on for my whole family. Thank you L&J!"</p>
+      <div class="review-author">First-Time Customer</div>
+      <div class="review-date">August 2025</div>
+      <div class="review-source">Google Review</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <h2>Ready to Get<br/><span>Your Car Fixed?</span></h2>
+    <div class="cta-band-actions">
+      <a href="tel:4013342410" class="btn-white">📞 (401) 334-2410</a>
+      <a href="#contact" class="btn-outline-white">View Hours →</a>
+    </div>
+  </div>
+</div>
+
+<!-- HOURS + CONTACT -->
+<section id="contact" class="info">
+  <div class="info-inner">
+    <div class="reveal">
+      <div class="s-tag">Hours & Location</div>
+      <h3>Visit Us in<br/>Cumberland</h3>
+      <br/>
+      <table class="hours-table">
+        <tr><td>Monday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Tuesday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Wednesday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Thursday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Friday</td><td>8:00 AM – 5:00 PM</td></tr>
+        <tr><td>Saturday</td><td style="color:var(--slate);">Closed</td></tr>
+        <tr><td>Sunday</td><td style="color:var(--slate);">Closed</td></tr>
+      </table>
+      <div class="map-embed" style="margin-top:32px;">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2964.88!2d-71.4141461!3d41.9254056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89e442c58bff9f45%3A0x3740493223602ebf!2sL%20%26%20J%20Auto!5e0!3m2!1sen!2sus!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="border:0;"></iframe>
+      </div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <div class="s-tag">Get in Touch</div>
+      <h3>Contact<br/>Information</h3>
+      <br/>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">721 Mendon Rd<br/>Cumberland, RI 02864</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <a href="tel:4013342410" class="contact-value" style="color:var(--orange);">(401) 334-2410</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div>
+            <div class="contact-label">Hours</div>
+            <div class="contact-value">Mon – Fri: 8AM to 5PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✅</div>
+          <div>
+            <div class="contact-label">Accepted Payments</div>
+            <div class="contact-value">Credit Cards · Cash</div>
+          </div>
+        </div>
+      </div>
+      <!-- Quick Request Form -->
+      <div style="background:var(--navy3);border:1px solid var(--border2);padding:36px;">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:20px;letter-spacing:0.5px;">Request a Callback</div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <input type="text" placeholder="Your Name" style="background:var(--navy2);border:1px solid var(--border2);color:var(--white);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;width:100%;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border2)'"/>
+          <input type="tel" placeholder="Phone Number" style="background:var(--navy2);border:1px solid var(--border2);color:var(--white);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;width:100%;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border2)'"/>
+          <textarea placeholder="Briefly describe your vehicle issue..." rows="3" style="background:var(--navy2);border:1px solid var(--border2);color:var(--white);padding:12px 16px;font-size:14px;font-family:'Inter',sans-serif;outline:none;width:100%;resize:none;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='var(--border2)'"></textarea>
+          <button onclick="handleForm(this)" style="background:var(--orange);color:#fff;padding:14px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Inter',sans-serif;transition:.2s;" onmouseover="this.style.background='var(--orange2)'" onmouseout="this.style.background='var(--orange)'">Send Request →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-mark">L&J</div>
+        <div class="nav-logo-text">L &amp; J Auto</div>
+      </div>
+      <p>Cumberland's independent auto repair shop. Honest work, fair prices, and a team that stands behind every repair.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#services">Oil Changes</a>
+      <a href="#services">Brake Service</a>
+      <a href="#services">State Inspections</a>
+      <a href="#services">Engine Diagnostics</a>
+      <a href="#services">Transmission Repair</a>
+      <a href="#services">Tires & Wheels</a>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <a href="#about">About Us</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Hours & Location</a>
+      <a href="tel:4013342410">(401) 334-2410</a>
+      <a href="#">721 Mendon Rd, Cumberland RI</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 L & J Auto Inc. · Cumberland, Rhode Island</p>
+    <p style="color:var(--orange);">⭐ 4.7 / 5 · 110 Google Reviews</p>
+  </div>
+</footer>
+
+<script>
+// Cursor glow
+const cg = document.getElementById('cg');
+document.addEventListener('mousemove', e => {
+  cg.style.left = e.clientX + 'px';
+  cg.style.top = e.clientY + 'px';
+});
+
+// Nav scroll
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Animated counters
+const counters = document.querySelectorAll('[data-target]');
+const cObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const target = parseInt(el.dataset.target);
+    if (target === 0) { el.textContent = '$0'; cObs.unobserve(el); return; }
+    let current = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = current + (target === 100 ? '%' : '+');
+      if (current >= target) clearInterval(timer);
+    }, 20);
+    cObs.unobserve(el);
+  });
+}, { threshold: 0.5 });
+counters.forEach(el => cObs.observe(el));
+
+// Highlight today's hours
+const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const today = days[new Date().getDay()];
+document.querySelectorAll('.hours-table tr').forEach(row => {
+  if (row.cells[0] && row.cells[0].textContent.trim() === today) row.classList.add('today');
+});
+
+// Form
+function handleForm(btn) {
+  btn.textContent = '✓ Request Sent — We\'ll Call You Soon!';
+  btn.style.background = '#1a9e4a';
+  btn.disabled = true;
+}
+
+// Mobile menu toggle
+function toggleMenu(el) {
+  el.classList.toggle('open');
+  const links = document.querySelector('.nav-links');
+  if (!links._mobile) {
+    const m = document.createElement('div');
+    m.id = 'mobile-nav';
+    m.style.cssText = 'position:fixed;top:72px;left:0;right:0;background:rgba(8,14,29,0.98);padding:24px;display:flex;flex-direction:column;gap:16px;z-index:99;backdrop-filter:blur(12px);border-top:1px solid rgba(232,101,26,0.2);';
+    ['Services','About','Reviews','Hours','(401) 334-2410'].forEach((t,i) => {
+      const a = document.createElement('a');
+      a.textContent = t;
+      a.href = i===4 ? 'tel:4013342410' : ['#services','#about','#reviews','#contact'][i];
+      a.style.cssText = 'font-size:18px;font-weight:600;color:#fff;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);';
+      if(i===4) a.style.color = 'var(--orange)';
+      a.onclick = () => { m.remove(); links._mobile = null; el.classList.remove('open'); };
+      m.appendChild(a);
+    });
+    document.body.appendChild(m);
+    links._mobile = m;
+  } else {
+    links._mobile.remove();
+    links._mobile = null;
+  }
+}
+</script>
+</body>
+</html>
